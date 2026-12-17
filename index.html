@@ -460,3 +460,45 @@ function shade(hex,amt){
   var n=parseInt(hex.slice(1),16),r=Math.min(255,Math.max(0,(n>>16)+amt)),g=Math.min(255,Math.max(0,((n>>8)&255)+amt)),b=Math.min(255,Math.max(0,(n&255)+amt));
   return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
 }
+function renderRooms(){
+  var box=$("#roomCards");box.innerHTML="";
+  var total=0;
+  state.rooms.forEach(function(r,i){
+    total+=r.total;
+    var card=document.createElement("div");card.className="roomCard";
+    card.innerHTML='<div class="dot" style="background:'+r.hex+'"></div><h3></h3><p></p><div class="row"><button class="btn small ghost" data-load="'+i+'">Load</button><button class="btn small ghost" data-del="'+i+'">Delete</button></div>';
+    card.querySelector("h3").textContent=r.name;
+    card.querySelector("p").textContent=r.colour+" · "+r.buy+" L paint · "+Math.round(r.area)+" sq ft · "+inr(r.total);
+    box.appendChild(card);
+  });
+  $("#roomsTotal").textContent=inr(total);
+  $("#roomsEmpty").style.display=state.rooms.length?"none":"block";
+  $$("#roomCards [data-del]").forEach(function(b){b.addEventListener("click",function(){state.rooms.splice(+b.getAttribute("data-del"),1);persist();renderRooms();toast("Room removed.");});});
+  $$("#roomCards [data-load]").forEach(function(b){b.addEventListener("click",function(){
+    var r=state.rooms[+b.getAttribute("data-load")];
+    $("#lenIn").value=r.L;$("#widIn").value=r.W;$("#heiIn").value=r.H;$("#roomNameIn").value=r.name;
+    state.doors=r.doors;state.windows=r.windows;state.ceiling=r.ceiling;state.accent=r.accent;state.primer=r.primer;
+    state.paint=r.paint;state.coats=r.coats;state.colour=r.colourIdx;state.finish=r.finish;
+    $("#priceIn").value=r.price;$("#primerPriceIn").value=r.primerPrice;$("#labourIn").value=r.labourRate;
+    syncControls();render();toast(r.name+" loaded into the estimator.");
+    var el=$("#studio");if(el&&el.scrollIntoView)try{el.scrollIntoView({behavior:"smooth"});}catch(err){}
+  });});
+}
+function syncControls(){
+  $$("#paintChips .chip").forEach(function(ch){ch.classList.toggle("on",ch.getAttribute("data-paint")===state.paint);});
+  $$("#coatChips .chip").forEach(function(ch){ch.classList.toggle("on",+ch.getAttribute("data-coats")===state.coats);});
+  $$("#swatchWall .swatch").forEach(function(sw,i){sw.classList.toggle("on",i===state.colour);});
+  $$("#finishRow .finishCard").forEach(function(f){f.classList.toggle("on",f.getAttribute("data-finish")===state.finish);});
+  [["#ceilToggle",state.ceiling],["#accentToggle",state.accent],["#primerToggle",state.primer]].forEach(function(pair){
+    $(pair[0]).classList.toggle("on",pair[1]);$(pair[0]).setAttribute("aria-pressed",pair[1]?"true":"false");
+  });
+}
+// build controls
+$("#paintChips").innerHTML=PAINTS.map(function(p){return '<button class="chip" data-paint="'+p.id+'">'+p.name+" · "+p.cov+" sq ft/L</button>";}).join("");
+$("#coatChips").innerHTML=[1,2,3].map(function(n){return '<button class="chip" data-coats="'+n+'">'+n+(n===1?" coat":" coats")+"</button>";}).join("");
+$("#swatchWall").innerHTML=COLOURS.map(function(c,i){return '<button class="swatch" data-colour="'+i+'" aria-label="Paint the room '+c.name+'"><span class="paint" style="display:block;background:'+c.hex+'"></span><span class="meta"><b>'+c.name+'</b><span>'+c.meta.split("·")[0].trim()+"</span></span></button>";}).join("");
+$("#finishRow").innerHTML=FINISHES.map(function(f){return '<button class="finishCard" data-finish="'+f.id+'"><h3>'+f.name+'</h3><div class="sheen"></div><b style="font-size:13px;color:var(--clay)">'+f.sheen+"</b><p>"+f.text+"</p></button>";}).join("");
+$("#planList").innerHTML=PLAN.map(function(p,i){return '<div class="planItem" data-plan="'+i+'"><button class="tick" data-tick="'+i+'" aria-label="Mark step done"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>'+p[0]+"</b><p>"+p[1]+"</p></div></div>";}).join("");
+function renderPlan(){
+  var done=0;
+  PLAN.forEach(function(p,i){var on=!!state.plan[i];if(on)done++;$$("#planList .planItem")[i].classList.toggle("done",on);});
