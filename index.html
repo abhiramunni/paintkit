@@ -334,3 +334,45 @@ footer p{font-size:14px;max-width:640px;margin-top:8px}
   <b>PaintKit</b>
   <p>A free, single-file estimator. Your rooms and checklist live only in this browser (localStorage) — no account, no tracking. Coverage figures are typical Indian market values; your tin's label is the final word.</p>
   <p style="margin-top:14px"><button class="btn ghost small" id="eraseBtn" style="color:#f0d9b8;border-color:#7a5a38">Erase my saved data</button></p>
+</div></footer>
+
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+  <h3 id="coachTitle">1 · Measure the room</h3>
+  <p id="coachText">Length, width, height, doors and windows. PaintKit subtracts the openings and works out the real wall area.</p>
+  <div class="row"><button class="linkBtn" id="coachSkip">Skip tour</button><button class="btn small" id="coachNext">Next</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var PAINTS=[
+ {id:"distemper",name:"Distemper",cov:80,price:140,note:"cheapest, chalks over time"},
+ {id:"standard",name:"Standard emulsion",cov:100,price:280,note:"the everyday choice"},
+ {id:"premium",name:"Premium emulsion",cov:120,price:450,note:"richer colour, wipeable"},
+ {id:"enamel",name:"Enamel (doors & trim)",cov:80,price:520,note:"hard, glossy, solvent-based"}
+];
+var COLOURS=[
+ {name:"Terracotta Kiln",hex:"#c0532f",meta:"Warm · cosy · best with morning light",tip:"Deep warm colours make a big room feel snug. In a small room, use it on one accent wall and keep the rest ivory."},
+ {name:"Ivory Paper",hex:"#f1e5cf",meta:"Bright · calm · suits every room",tip:"The safest wall in India: bounces light, hides dust between cleans, and lets furniture carry the colour."},
+ {name:"Marigold Hour",hex:"#e8a33d",meta:"Cheerful · sunny · great for kitchens",tip:"Marigold glows in daylight but can shout under white tube lights. Test it with your evening lighting on."},
+ {name:"Clay Rose",hex:"#c98a72",meta:"Soft · warm · lovely in bedrooms",tip:"A muted pink-brown that flatters skin tones and wooden furniture. Pairs beautifully with ivory ceilings."},
+ {name:"Bronze Dusk",hex:"#8a5a2e",meta:"Rich · moody · accent walls",tip:"Bronze reads almost metallic in low light. Keep it to one wall and add warm lamps, not white LEDs."},
+ {name:"Olive Grove",hex:"#7a7d4a",meta:"Earthy · restful · study corners",tip:"Olive is the quiet cousin of green — restful for reading corners and easy on the eyes all day."},
+ {name:"Sandstone",hex:"#d9b98c",meta:"Warm neutral · hides scuffs",tip:"Sandstone hides fingerprints and dust far better than white, which makes it a hallway and kids'-room hero."},
+ {name:"Brick Lane",hex:"#9c3d2a",meta:"Bold · heritage · dining rooms",tip:"Brick red loves brass, cane and dark wood. It darkens a room, so balance it with a light floor or rug."},
+ {name:"Turmeric Wash",hex:"#d99a2b",meta:"Golden · festive · pooja corners",tip:"A softer gold than marigold. Beautiful behind shelves and brass, and very forgiving of uneven walls."},
+ {name:"Cocoa Bean",hex:"#5d3a24",meta:"Deep · dramatic · media walls",tip:"Cocoa makes a TV wall disappear and colours on screen pop. Needs good lighting elsewhere in the room."},
+ {name:"Pistachio Cream",hex:"#c9cf9e",meta:"Fresh · light · small rooms",tip:"Pale pistachio keeps small rooms airy while still feeling like a colour, not a compromise."},
+ {name:"Monsoon Slate",hex:"#5f6a66",meta:"Cool grey-green · modern",tip:"The one cool note on this wall: slate calms a sun-blasted west-facing room in summer."}
+];
+var FINISHES=[
+ {id:"matte",name:"Matte",sheen:"0–10% shine",text:"No shine, hides wall bumps and patchy putty best. Harder to scrub — keep it for bedrooms and ceilings."},
+ {id:"satin",name:"Satin / eggshell",sheen:"25–35% shine",text:"A soft glow that wipes clean. The sweet spot for living rooms, kids' rooms and hallways."},
+ {id:"gloss",name:"Semi-gloss",sheen:"50%+ shine",text:"Shiny and tough, shows every dent. Save it for doors, grills, skirting and kitchen splash zones."}
+];
+var PLAN=[
+ ["Saturday morning · Empty and cover","Move furniture to the centre, cover with old bedsheets or plastic, tape skirting and switch plates."],
+ ["Saturday · Wash and patch","Wipe walls with a damp cloth, fill nail holes and cracks with putty, let it dry hard."],
+ ["Saturday · Sand smooth","Sand putty patches flat with 180-grit paper and dust the walls down. Rough patches telegraph through paint."]
