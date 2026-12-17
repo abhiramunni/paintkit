@@ -544,3 +544,39 @@ $("#saveRoomBtn").addEventListener("click",function(){
   var e=estimate(),c=COLOURS[state.colour];
   state.rooms.push({name:($("#roomNameIn").value||"Room").trim()||"Room",L:e.L,W:e.W,H:e.H,doors:state.doors,windows:state.windows,ceiling:state.ceiling,accent:state.accent,primer:state.primer,paint:state.paint,coats:state.coats,colourIdx:state.colour,colour:c.name,hex:c.hex,finish:state.finish,price:num("#priceIn",450),primerPrice:num("#primerPriceIn",280),labourRate:num("#labourIn",18),area:e.area,buy:e.buy.total,total:e.total});
   persist();renderRooms();toast("Saved. Find it under My saved rooms below.");
+});
+$("#eraseBtn").addEventListener("click",function(){
+  if(this.getAttribute("data-armed")==="1"){state.plan={};state.rooms=[];try{localStorage.removeItem("paintkit-v1");}catch(e){}persist();renderPlan();renderRooms();this.textContent="Erase my saved data";this.removeAttribute("data-armed");toast("Saved rooms and checklist erased.");}
+  else{this.setAttribute("data-armed","1");this.textContent="Tap again to erase everything";var b=this;setTimeout(function(){b.removeAttribute("data-armed");b.textContent="Erase my saved data";},3500);}
+});
+// intro
+(function(){
+  var title=$("#introTitle"),text=title.textContent;title.innerHTML="";
+  text.split("").forEach(function(ch,i){var s=document.createElement("span");s.textContent=ch;s.style.animationDelay=(0.15+i*0.07)+"s";title.appendChild(s);});
+  var seen=false;try{seen=!!localStorage.getItem("paintkit-seen");localStorage.setItem("paintkit-seen","1");}catch(e){}
+  var total=seen?1100:3400,start=Date.now(),fill=$("#introFill"),intro=$("#intro"),done=false;
+  var iv=setInterval(function(){var p=Math.min(100,(Date.now()-start)/total*100);fill.style.width=p+"%";if(p>=100)finish();},40);
+  function finish(){if(done)return;done=true;clearInterval(iv);fill.style.width="100%";intro.classList.add("hide");maybeCoach();}
+  intro.addEventListener("click",finish);
+  intro.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")finish();});
+  setTimeout(finish,total+400);
+})();
+// coach
+var COACH=[
+ ["1 · Measure the room","Length, width, height, doors and windows. PaintKit subtracts the openings and works out the real wall area."],
+ ["2 · Tap a colour","The colour wall paints the room preview instantly. Try the accent-wall toggle for a one-wall makeover."],
+ ["3 · Buy from the tin label","The dark tin label always shows litres, tin sizes and the estimated total. Save each room to total a whole flat."]
+];
+var coachStep=0;
+function maybeCoach(){var seen=false;try{seen=!!localStorage.getItem("paintkit-coach");}catch(e){}if(!seen)setTimeout(function(){$("#coach").classList.add("show");},350);}
+function coachShow(){$("#coachTitle").textContent=COACH[coachStep][0];$("#coachText").textContent=COACH[coachStep][1];$$("#coach .dots i").forEach(function(d,i){d.classList.toggle("on",i<=coachStep);});$("#coachNext").textContent=coachStep===COACH.length-1?"Start painting":"Next";}
+function coachEnd(){$("#coach").classList.remove("show");try{localStorage.setItem("paintkit-coach","1");}catch(e){}}
+$("#coachNext").addEventListener("click",function(){if(coachStep<COACH.length-1){coachStep++;coachShow();}else coachEnd();});
+$("#coachSkip").addEventListener("click",coachEnd);
+// reveal on scroll
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:0.12});$$(".reveal").forEach(function(el){io.observe(el);});}
+else $$(".reveal").forEach(function(el){el.classList.add("in");});
+syncControls();render();renderPlan();
+</script>
+</body>
+</html>
