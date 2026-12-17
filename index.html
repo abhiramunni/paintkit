@@ -292,3 +292,45 @@ footer p{font-size:14px;max-width:640px;margin-top:8px}
 
 <section class="section">
   <div class="secHead reveal"><div><h2>Pick a finish</h2><p style="margin-top:6px">Finish is how shiny the dried paint looks — and how easily it wipes clean.</p></div></div>
+  <div class="threeCol" id="finishRow"></div>
+  <figure class="flatBand reveal">
+    <img class="flatImg" src="paintkit-flatlay.webp" alt="Colour swatch cards fanned out beside a paint tin, brush and masking tape" onerror="this.style.display='none'">
+    <figcaption><b>Swatches lie a little. Walls don't.</b>Paint a 2 × 2 ft test patch and live with it for a day — morning and evening light change every colour.</figcaption>
+  </figure>
+</section>
+
+<section class="section" id="shopping">
+  <div class="secHead reveal"><div><h2>Shopping list for the paint shop</h2><p style="margin-top:6px">Everything for this room, worked out from its size. Show this screen at the counter.</p></div>
+  <button class="btn ghost" id="copyShopBtn">Copy shopping list</button></div>
+  <div class="panel reveal"><ul class="shopList" id="shopList"></ul>
+  <p class="help" style="margin-top:12px">Putty and sandpaper are rough allowances for patching nail holes and scuffs — a full re-putty of rough walls needs a painter's eye, not an app.</p></div>
+</section>
+
+<section class="section" id="plan">
+  <div class="secHead reveal"><div><h2>The weekend plan</h2><p style="margin-top:6px">One room, two days, no chaos. Tick steps off as you go — PaintKit remembers.</p></div>
+  <div class="ringWrap"><svg class="ring" width="74" height="74" viewBox="0 0 74 74"><circle class="bg" cx="37" cy="37" r="31"></circle><circle class="fg" id="planRing" cx="37" cy="37" r="31" stroke-dasharray="194.8" stroke-dashoffset="194.8"></circle></svg><div><b class="serif" style="font-size:24px" id="planPct">0%</b><div class="help" id="planNote">0 of 8 steps done</div></div></div></div>
+  <div class="panel reveal" id="planList"></div>
+</section>
+
+<section class="section" id="rooms">
+  <div class="secHead reveal"><div><h2>My saved rooms</h2><p style="margin-top:6px">Painting the whole flat? Save each room and PaintKit adds up the whole job.</p></div>
+  <div class="stat" style="background:var(--ink);border:none"><b id="roomsTotal" style="color:#fdf3df">₹0</b><span>all saved rooms</span></div></div>
+  <div class="roomCards" id="roomCards"></div>
+  <p class="help" id="roomsEmpty" style="margin-top:6px">No rooms saved yet. Set up the room above and tap “Save this room”.</p>
+</section>
+
+<section class="section">
+  <div class="secHead reveal"><div><h2>Before you open a tin</h2><p style="margin-top:6px">Four things painters wish every customer knew.</p></div></div>
+  <div class="guideGrid">
+    <div class="guide reveal"><h3>Primer is not a scam</h3><p>On new plaster or fresh putty, bare walls drink the first coat unevenly and the colour looks patchy. One primer coat (about 100 sq ft per litre) seals the wall so two colour coats look like the shade card. Repainting over sound old paint in a similar colour? Skip it.</p></div>
+    <div class="guide reveal"><h3>Two thin coats beat one thick coat</h3><p>A thick coat drips, dries unevenly and peels sooner. Two normal coats, each left to dry fully (usually 4–6 hours for emulsion), give a harder, even finish — which is why PaintKit defaults to two.</p></div>
+    <div class="guide reveal"><h3>Buy tins, not exact litres</h3><p>Paint comes in 1, 4, 10 and 20 litre tins. PaintKit rounds your exact need up into the cheapest tin mix and keeps a little spare for touch-ups. Write the shade code on the leftover tin — future you will be grateful.</p></div>
+    <div class="guide reveal"><h3>Ventilate, then wait</h3><p>Keep windows open while painting and for a day after. Emulsion is touch-dry in hours but fully cured in about two weeks — go gentle with scrubbing and heavy furniture against the wall until then.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <b>PaintKit</b>
+  <p>A free, single-file estimator. Your rooms and checklist live only in this browser (localStorage) — no account, no tracking. Coverage figures are typical Indian market values; your tin's label is the final word.</p>
+  <p style="margin-top:14px"><button class="btn ghost small" id="eraseBtn" style="color:#f0d9b8;border-color:#7a5a38">Erase my saved data</button></p>
