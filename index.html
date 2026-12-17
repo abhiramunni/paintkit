@@ -250,3 +250,45 @@ footer p{font-size:14px;max-width:640px;margin-top:8px}
   <div>
     <div class="panel reveal">
       <h2>1 · Measure the room</h2>
+      <p class="help">Feet, the way Indian painters quote. A standard bedroom is about 12 × 10 ft with a 10 ft ceiling.</p>
+      <div class="ctrlGrid">
+        <div class="field"><label for="lenIn">Length (ft)</label><input id="lenIn" type="number" min="4" max="60" step="0.5" value="12"></div>
+        <div class="field"><label for="widIn">Width (ft)</label><input id="widIn" type="number" min="4" max="60" step="0.5" value="10"></div>
+        <div class="field"><label for="heiIn">Ceiling height (ft)</label><input id="heiIn" type="number" min="7" max="16" step="0.5" value="10"></div>
+        <div class="field"><label>Doors (21 sq ft each)</label><div class="stepper"><button id="doorMinus" aria-label="One fewer door">−</button><output id="doorOut">1</output><button id="doorPlus" aria-label="One more door">+</button></div></div>
+        <div class="field"><label>Windows (15 sq ft each)</label><div class="stepper"><button id="winMinus" aria-label="One fewer window">−</button><output id="winOut">2</output><button id="winPlus" aria-label="One more window">+</button></div></div>
+        <div class="field"><label for="roomNameIn">Room name (for saving)</label><input id="roomNameIn" type="text" maxlength="28" value="Living room"></div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="toggleRow"><div><b>Paint the ceiling too</b><p>Adds length × width to the area, in the same colour estimate.</p></div><button class="switch on" id="ceilToggle" aria-label="Toggle ceiling painting" aria-pressed="true"></button></div>
+        <div class="toggleRow"><div><b>One accent wall only</b><p>Colour on the back wall, warm ivory everywhere else. Paint litres stay the same — split them at the shop.</p></div><button class="switch" id="accentToggle" aria-label="Toggle accent wall" aria-pressed="false"></button></div>
+        <div class="toggleRow"><div><b>Primer coat first</b><p>Needed on new plaster, putty, or a big colour change. Skipping it on old paint is fine.</p></div><button class="switch on" id="primerToggle" aria-label="Toggle primer" aria-pressed="true"></button></div>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:18px">
+      <h2>2 · Pick the paint</h2>
+      <p class="help">Coverage is how much one litre covers in one coat. Better paint covers more and needs fewer coats.</p>
+      <div class="chipRow" id="paintChips" role="group" aria-label="Paint type"></div>
+      <div class="ctrlGrid">
+        <div class="field"><label>Coats</label><div class="chipRow" id="coatChips" style="margin-top:0"></div></div>
+        <div class="field"><label for="priceIn">Paint price (₹ per litre)</label><input id="priceIn" type="number" min="50" max="3000" step="10" value="450"></div>
+        <div class="field"><label for="primerPriceIn">Primer price (₹ per litre)</label><input id="primerPriceIn" type="number" min="50" max="1500" step="10" value="280"></div>
+        <div class="field"><label for="labourIn">Labour (₹ per sq ft)</label><input id="labourIn" type="number" min="0" max="200" step="1" value="18"></div>
+      </div>
+      <div class="meaning" id="meaning"><b>What this means:</b> two coats of premium emulsion over 509 sq ft needs about 8.5 litres — buy 9, so one small tin stays sealed if the second coat runs thin.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn" id="saveRoomBtn">Save this room</button>
+        <button class="btn ghost" id="copyBtn">Copy the estimate</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="colours">
+  <div class="secHead reveal"><div><h2>The colour wall</h2><p style="margin-top:6px">Twelve warm, livable shades. Tap one — the room preview and your saved estimate follow.</p></div><p>Dark shades need an extra coat over light walls; very light shades over dark walls need primer. PaintKit's coat picker is where you allow for that.</p></div>
+  <div class="swatchWall" id="swatchWall"></div>
+</section>
+
+<section class="section">
+  <div class="secHead reveal"><div><h2>Pick a finish</h2><p style="margin-top:6px">Finish is how shiny the dried paint looks — and how easily it wipes clean.</p></div></div>
