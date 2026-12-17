@@ -1,0 +1,8 @@
+PaintKit publish manifest
+index.html 49656 bytes, 582 lines
+README.md 3210 bytes
+paintkit-hero.webp 89398 bytes
+paintkit-flatlay.webp 110156 bytes
+qa-test.js 7791 bytes
+favicon.svg, 404.html, robots.txt, .nojekyll, LICENSE
+QA: 71/71 jsdom assertions, node --check OK, zero uncaught JS errors
