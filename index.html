@@ -418,3 +418,45 @@ function estimate(){
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
 function render(){
   var e=estimate(),c=COLOURS[state.colour];
+  $("#statArea").textContent=Math.round(e.area);
+  $("#statLitres").textContent=e.buy.total+" L";
+  $("#statCost").textContent=inr(e.total);
+  $("#tinBig").textContent="Buy "+e.buy.total+" litres";
+  $("#tinSub").textContent="of "+e.paint.name.toLowerCase()+" in "+c.name+", in "+e.buy.label+" tins";
+  $("#rowArea").textContent=Math.round(e.area)+" sq ft";
+  $("#rowExact").textContent=e.exact.toFixed(1)+" L";
+  $("#rowPrimer").textContent=state.primer?e.primerBuy.total+" L ("+e.primerBuy.label+")":"skipped";
+  $("#rowPaintCost").textContent=inr(e.paintCost);
+  $("#rowLabour").textContent=inr(e.labour);
+  $("#rowTotal").textContent=inr(e.total);
+  $("#doorOut").textContent=state.doors;
+  $("#winOut").textContent=state.windows;
+  $("#meaning").innerHTML="<b>What this means:</b> "+state.coats+(state.coats===1?" coat":" coats")+" of "+e.paint.name.toLowerCase()+" over "+Math.round(e.area)+" sq ft needs about "+e.exact.toFixed(1)+" litres — buy "+e.buy.total+", so a little stays sealed for touch-ups."+(state.accent?" With an accent wall, split the tins: roughly one-third "+c.name+", two-thirds warm ivory.":"");
+  // room preview
+  $("#wallBack").setAttribute("fill",c.hex);
+  var side=state.accent?"#f1e5cf":shade(c.hex,18);
+  $("#wallLeft").setAttribute("fill",side);
+  $("#wallRight").setAttribute("fill",state.accent?"#e8dcc4":shade(c.hex,8));
+  $("#colourName").textContent=c.name;
+  $("#colourMeta").textContent=c.meta;
+  $("#colourTip").textContent=c.tip;
+  // shopping list
+  var putty=Math.max(1,Math.ceil(e.area/220)),tape=Math.max(1,Math.ceil((2*(e.L+e.W))/45));
+  var rows=[
+    [c.name+" — "+e.paint.name+" ("+FINISHES.filter(function(f){return f.id===state.finish;})[0].name+")",e.buy.label+" tins · "+e.buy.total+" L"],
+    ["Wall primer",state.primer?e.primerBuy.label+" tins · "+e.primerBuy.total+" L":"not needed"],
+    ["Wall putty (patching)",putty+" kg"],
+    ["Roller + spare sleeve","1 set"],
+    ["Brushes (2 inch + 4 inch)","2"],
+    ["Painter's masking tape",tape+(tape===1?" roll":" rolls")],
+    ["Sandpaper 180-grit","4 sheets"],
+    ["Dust sheets / old bedsheets","2–3"],
+    ["Stirring stick + old bucket","1 each"]
+  ];
+  $("#shopList").innerHTML=rows.map(function(r){return "<li><span>"+r[0]+"</span><b>"+r[1]+"</b></li>";}).join("");
+  renderRooms();
+}
+function shade(hex,amt){
+  var n=parseInt(hex.slice(1),16),r=Math.min(255,Math.max(0,(n>>16)+amt)),g=Math.min(255,Math.max(0,((n>>8)&255)+amt)),b=Math.min(255,Math.max(0,(n&255)+amt));
+  return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+}
