@@ -40,7 +40,6 @@ header{position:sticky;top:0;z-index:40;background:rgba(250,243,231,.92);backdro
 .headIn nav a:hover{background:var(--paper2);color:var(--ink)}
 .hero{position:relative;border-radius:0 0 34px 34px;overflow:hidden}
 .heroImg{width:100%;height:min(62vh,560px);object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
-
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09) translate(-1.2%,1%)}}
 .heroShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,18,7,.08),rgba(36,18,7,.72));display:flex;align-items:flex-end}
 .heroTxt{color:#fff8ec;padding:34px 0 30px;width:100%}
@@ -83,3 +82,45 @@ header{position:sticky;top:0;z-index:40;background:rgba(250,243,231,.92);backdro
 .field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
 .field input,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:13px;background:#fffdf7;font-size:16px;font-weight:600;color:var(--ink)}
 .field input:focus,.field select:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:40px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fffdf7;font-size:20px;font-weight:800;color:var(--clay)}
+.stepper output{font-family:Fraunces,serif;font-size:22px;font-weight:900;min-width:34px;text-align:center}
+.chipRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:#fffdf7;border-radius:99px;padding:8px 15px;font-weight:700;font-size:14px;color:var(--ink2);transition:all .15s}
+.chip.on{background:var(--ink);color:#fdf3df;border-color:var(--ink)}
+.toggleRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.toggleRow:last-child{border-bottom:none}
+.toggleRow b{font-size:15.5px}
+.toggleRow p{color:var(--ink2);font-size:13.5px}
+.switch{width:56px;height:32px;border-radius:99px;border:none;background:#dcc7a4;position:relative;flex:none;transition:background .2s}
+.switch:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fffaf0;transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch.on{background:var(--terra)}
+.switch.on:after{left:28px}
+.meaning{margin-top:16px;background:var(--paper2);border-left:4px solid var(--amber);border-radius:0 14px 14px 0;padding:13px 16px;font-size:14.5px}
+.meaning b{color:var(--clay)}
+/* swatch wall */
+.section{padding:40px 0 6px}
+.secHead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.secHead h2{font-size:clamp(28px,4.4vw,40px);font-weight:900;line-height:1.08}
+.secHead p{color:var(--ink2);max-width:520px;font-size:15px}
+.swatchWall{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.swatch{border:none;border-radius:16px;padding:0;overflow:hidden;text-align:left;box-shadow:0 8px 20px rgba(80,45,15,.14);transition:transform .18s;background:var(--card)}
+.swatch:hover{transform:translateY(-4px) rotate(-.6deg)}
+.swatch .paint{height:92px;position:relative}
+.swatch .paint:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 45%,rgba(0,0,0,.14))}
+.swatch .meta{padding:10px 12px 12px}
+.swatch b{font-size:14.5px;display:block;line-height:1.25}
+.swatch span{font-size:12px;color:var(--ink2)}
+.swatch.on{outline:3px solid var(--ink);outline-offset:2px}
+/* finish + shopping + plan */
+.threeCol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.finishCard{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px;text-align:left;transition:all .15s;width:100%}
+.finishCard:hover{transform:translateY(-3px)}
+.finishCard.on{border-color:var(--terra);box-shadow:var(--shadow)}
+.finishCard h3{font-size:19px}
+.finishCard .sheen{height:10px;border-radius:99px;margin:10px 0;background:linear-gradient(90deg,#d9c39c,#f4e3c2)}
+.finishCard p{color:var(--ink2);font-size:14px}
+.shopList{list-style:none;display:grid;gap:0}
+.shopList li{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px dashed var(--line);font-size:15px}
+.shopList li:last-child{border-bottom:none}
+.shopList b{white-space:nowrap}
