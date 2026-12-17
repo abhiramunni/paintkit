@@ -166,3 +166,45 @@ footer p{font-size:14px;max-width:640px;margin-top:8px}
 #coach .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
 .linkBtn{background:none;border:none;color:var(--ink2);font-weight:700;font-size:14px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:920px){.studio{grid-template-columns:1fr}.stickyCol{position:static}.swatchWall{grid-template-columns:repeat(3,1fr)}.threeCol,.guideGrid{grid-template-columns:1fr}.headIn nav{display:none}}
+@media(max-width:540px){.ctrlGrid{grid-template-columns:1fr 1fr}.swatchWall{grid-template-columns:repeat(2,1fr)}.tinBig{font-size:42px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <svg class="roller" viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="14" y="16" width="72" height="30" rx="9" fill="#c0532f"/><rect x="14" y="16" width="72" height="12" rx="6" fill="#e8a33d"/><path d="M86 31h14v26H62v16" stroke="#faf3e7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="53" y="72" width="18" height="34" rx="8" fill="#a9712f"/><path d="M24 52c0 10 4 12 4 20M46 52c0 8 3 10 3 16" stroke="#c0532f" stroke-width="6" stroke-linecap="round"/></svg>
+  <h1 id="introTitle">PaintKit</h1>
+  <p>How much paint does your room really need? Measure once, buy right, paint happy.</p>
+  <div id="introBar"><div id="introFill"></div></div>
+  <small>Tap anywhere to skip</small>
+</div>
+
+<header><div class="wrap headIn">
+  <div class="logo"><svg viewBox="0 0 120 120" fill="none" aria-hidden="true"><rect x="14" y="16" width="72" height="30" rx="9" fill="#c0532f"/><rect x="14" y="16" width="72" height="12" rx="6" fill="#e8a33d"/><path d="M86 31h14v26H62v16" stroke="#2b1a10" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="53" y="72" width="18" height="34" rx="8" fill="#a9712f"/></svg>PaintKit</div>
+  <nav><a href="#studio">Measure</a><a href="#colours">Colours</a><a href="#shopping">Shopping list</a><a href="#plan">Weekend plan</a><a href="#rooms">My rooms</a></nav>
+</div></header>
+
+<section class="hero">
+  <img class="heroImg" src="paintkit-hero.webp" alt="A living room mid-makeover with a freshly painted terracotta wall, ladder and paint tins" onerror="this.style.display='none'">
+  <div class="heroShade"><div class="wrap heroTxt">
+    <div class="kicker">The room-painting estimator</div>
+    <h1>Buy the right tins. Not one litre more.</h1>
+    <p>Tell PaintKit your room size and it works out the wall area, litres of paint and primer, tin sizes to buy, and a honest cost — before you reach the shop.</p>
+    <div class="statRow">
+      <div class="stat"><b id="statArea">509</b><span>sq ft to paint</span></div>
+      <div class="stat"><b id="statLitres">9 L</b><span>paint to buy</span></div>
+      <div class="stat"><b id="statCost">₹14,892</b><span>estimated total</span></div>
+    </div>
+  </div></div>
+</section>
+
+<main class="wrap">
+<section class="studio" id="studio">
+  <div class="stickyCol">
+    <div class="panel">
+      <h2>Your room, in colour</h2>
+      <p class="help">Tap any swatch below and watch the walls change. This is a feel-check, not a shade card — always test a patch first.</p>
+      <div class="roomBox" style="margin-top:14px">
+        <svg viewBox="0 0 360 250" role="img" aria-label="Preview of your room walls in the chosen colour">
