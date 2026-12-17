@@ -502,3 +502,45 @@ $("#planList").innerHTML=PLAN.map(function(p,i){return '<div class="planItem" da
 function renderPlan(){
   var done=0;
   PLAN.forEach(function(p,i){var on=!!state.plan[i];if(on)done++;$$("#planList .planItem")[i].classList.toggle("done",on);});
+  var pct=Math.round(done/PLAN.length*100);
+  $("#planPct").textContent=pct+"%";
+  $("#planNote").textContent=done+" of "+PLAN.length+" steps done"+(done===PLAN.length?" — step back and admire it.":"");
+  $("#planRing").style.strokeDashoffset=(194.8*(1-done/PLAN.length)).toFixed(1);
+}
+$$("#planList [data-tick]").forEach(function(b){b.addEventListener("click",function(){var i=b.getAttribute("data-tick");state.plan[i]=!state.plan[i];persist();renderPlan();});});
+$$("#paintChips .chip").forEach(function(ch){ch.addEventListener("click",function(){
+  state.paint=ch.getAttribute("data-paint");
+  var p=PAINTS.filter(function(x){return x.id===state.paint;})[0];
+  $("#priceIn").value=p.price;syncControls();render();
+  toast(p.name+": about "+p.cov+" sq ft per litre — "+p.note+".");
+});});
+$$("#coatChips .chip").forEach(function(ch){ch.addEventListener("click",function(){state.coats=+ch.getAttribute("data-coats");syncControls();render();});});
+$$("#swatchWall .swatch").forEach(function(sw){sw.addEventListener("click",function(){state.colour=+sw.getAttribute("data-colour");persist();syncControls();render();});});
+$$("#finishRow .finishCard").forEach(function(f){f.addEventListener("click",function(){state.finish=f.getAttribute("data-finish");persist();syncControls();render();});});
+[["#lenIn"],["#widIn"],["#heiIn"],["#priceIn"],["#primerPriceIn"],["#labourIn"]].forEach(function(pair){$(pair[0]).addEventListener("input",render);});
+$("#doorMinus").addEventListener("click",function(){state.doors=Math.max(0,state.doors-1);render();});
+$("#doorPlus").addEventListener("click",function(){state.doors=Math.min(8,state.doors+1);render();});
+$("#winMinus").addEventListener("click",function(){state.windows=Math.max(0,state.windows-1);render();});
+$("#winPlus").addEventListener("click",function(){state.windows=Math.min(12,state.windows+1);render();});
+[["#ceilToggle","ceiling"],["#accentToggle","accent"],["#primerToggle","primer"]].forEach(function(pair){
+  $(pair[0]).addEventListener("click",function(){state[pair[1]]=!state[pair[1]];syncControls();render();});
+});
+function summaryText(){
+  var e=estimate(),c=COLOURS[state.colour],name=$("#roomNameIn").value||"Room";
+  return "PaintKit estimate — "+name+"\nRoom: "+e.L+" × "+e.W+" ft, ceiling "+e.H+" ft, "+state.doors+" door(s), "+state.windows+" window(s)"+(state.ceiling?", ceiling included":"")+"\nPaintable area: "+Math.round(e.area)+" sq ft\nColour: "+c.name+" ("+FINISHES.filter(function(f){return f.id===state.finish;})[0].name+")"+(state.accent?", accent wall":"")+"\nPaint: "+e.paint.name+", "+state.coats+" coats — buy "+e.buy.total+" L ("+e.buy.label+" tins)\nPrimer: "+(state.primer?e.primerBuy.total+" L ("+e.primerBuy.label+")":"skipped")+"\nPaint + primer: "+inr(e.paintCost)+" · Labour est: "+inr(e.labour)+"\nEstimated total: "+inr(e.total);
+}
+function copyText(text,msg){
+  function done(){toast(msg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
+}
+$("#copyBtn").addEventListener("click",function(){copyText(summaryText(),"Estimate copied — paste it anywhere.");});
+$("#copyShopBtn").addEventListener("click",function(){
+  var lines=$$("#shopList li").map(function(li){return "- "+li.textContent.replace(/\s+/g," ").trim();});
+  copyText("PaintKit shopping list — "+($("#roomNameIn").value||"Room")+"\n"+lines.join("\n"),"Shopping list copied for the paint shop.");
+});
+$("#saveRoomBtn").addEventListener("click",function(){
+  var e=estimate(),c=COLOURS[state.colour];
+  state.rooms.push({name:($("#roomNameIn").value||"Room").trim()||"Room",L:e.L,W:e.W,H:e.H,doors:state.doors,windows:state.windows,ceiling:state.ceiling,accent:state.accent,primer:state.primer,paint:state.paint,coats:state.coats,colourIdx:state.colour,colour:c.name,hex:c.hex,finish:state.finish,price:num("#priceIn",450),primerPrice:num("#primerPriceIn",280),labourRate:num("#labourIn",18),area:e.area,buy:e.buy.total,total:e.total});
+  persist();renderRooms();toast("Saved. Find it under My saved rooms below.");
