@@ -376,3 +376,45 @@ var PLAN=[
  ["Saturday morning · Empty and cover","Move furniture to the centre, cover with old bedsheets or plastic, tape skirting and switch plates."],
  ["Saturday · Wash and patch","Wipe walls with a damp cloth, fill nail holes and cracks with putty, let it dry hard."],
  ["Saturday · Sand smooth","Sand putty patches flat with 180-grit paper and dust the walls down. Rough patches telegraph through paint."]
+ ["Saturday evening · Primer (if needed)","One even primer coat on new plaster, putty or big colour changes. Let it dry overnight."],
+ ["Sunday morning · Cut in the edges","Brush the corners, ceiling line and around switches first — rollers cannot reach them neatly."],
+ ["Sunday · First coat","Roll in W strokes, keep a wet edge, and do not stretch the paint thin to save a litre."],
+ ["Sunday afternoon · Second coat","After 4–6 hours of drying, repeat. This is the coat that makes the colour true."],
+ ["Sunday evening · Reveal","Peel tape while the last coat is still slightly soft, move furniture back tomorrow, keep windows open."]
+];
+var state={paint:"premium",coats:2,colour:0,finish:"satin",doors:1,windows:2,ceiling:true,accent:false,primer:true,plan:{},rooms:[]};
+try{var saved=JSON.parse(localStorage.getItem("paintkit-v1")||"null");if(saved){state.plan=saved.plan||{};state.rooms=saved.rooms||[];if(typeof saved.colour==="number")state.colour=saved.colour;if(saved.finish)state.finish=saved.finish;}}catch(e){}
+function persist(){try{localStorage.setItem("paintkit-v1",JSON.stringify({plan:state.plan,rooms:state.rooms,colour:state.colour,finish:state.finish}));}catch(e){}}
+function inr(n){return "₹"+Math.round(n).toLocaleString("en-IN");}
+function num(id,fallback){var v=parseFloat($(id).value);return isNaN(v)?fallback:v;}
+function tinMix(litres){
+  var sizes=[20,10,4,1],mix=[],left=Math.ceil(litres);
+  if(left<=0)return{total:0,label:"no tins"};
+  // cheapest sensible mix: greedy from largest, but avoid 3x1 when a 4 is close
+  var rem=left;
+  sizes.forEach(function(s){while(rem>=s){mix.push(s);rem-=s;}});
+  if(rem>0)mix.push(1);
+  var ones=mix.filter(function(x){return x===1;}).length;
+  if(ones>=3){mix=mix.filter(function(x){return x!==1;});mix.push(4);}
+  mix.sort(function(a,b){return b-a;});
+  var total=mix.reduce(function(a,b){return a+b;},0);
+  var counts={};mix.forEach(function(s){counts[s]=(counts[s]||0)+1;});
+  var label=Object.keys(counts).sort(function(a,b){return b-a;}).map(function(s){return counts[s]>1?counts[s]+" × "+s+" L":s+" L";}).join(" + ");
+  return{total:total,label:label};
+}
+function estimate(){
+  var L=Math.max(0,num("#lenIn",12)),W=Math.max(0,num("#widIn",10)),H=Math.max(0,num("#heiIn",10));
+  var walls=2*(L+W)*H,openings=state.doors*21+state.windows*15;
+  var area=Math.max(0,walls-openings+(state.ceiling?L*W:0));
+  var paint=PAINTS.filter(function(p){return p.id===state.paint;})[0];
+  var exact=area*state.coats/paint.cov;
+  var buy=tinMix(exact);
+  var primerExact=state.primer?area/100:0;
+  var primerBuy=state.primer?tinMix(primerExact):{total:0,label:"none"};
+  var paintCost=buy.total*num("#priceIn",450)+primerBuy.total*num("#primerPriceIn",280);
+  var labour=area*num("#labourIn",18);
+  return{L:L,W:W,H:H,area:area,paint:paint,exact:exact,buy:buy,primerExact:primerExact,primerBuy:primerBuy,paintCost:paintCost,labour:labour,total:paintCost+labour};
+}
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
+function render(){
+  var e=estimate(),c=COLOURS[state.colour];
